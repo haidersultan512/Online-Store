@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Store</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+ 
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" id="head">
+        <div class="container">
+            <a class="navbar-brand" href="#">Online Store</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#head">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Product</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal"
+                            data-bs-target="#cartModal">Cart</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Our Products</h2>
+
+        <div class="row">
+
+            
+            <div class="col-md-4 col-sm-6 mb-4" >
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300&h=300&fit=crop"
+                        class="card-img-top w-100" alt="Laptop">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Laptop</h5>
+                        <p class="card-text">$800</p>
+
+                        <button class="btn btn-primary add-to-cart"
+                            data-name="Laptop" data-price="800">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+            </div> 
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop"
+                        class="card-img-top w-100" alt="Mobile Phone">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Mobile Phone</h5>
+                        <p class="card-text">$500</p>
+
+                        <button class="btn btn-primary add-to-cart"
+                            data-name="Mobile Phone" data-price="500">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+            </div> 
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop"
+                        class="card-img-top w-100" alt="Headphones">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Headphones</h5>
+                        <p class="card-text">$100</p>
+
+                        <button class="btn btn-primary add-to-cart"
+                            data-name="Headphones" data-price="100">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&h=300&fit=crop"
+                        class="card-img-top w-100" alt="Mechanical Keyboard">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Mechanical Keyboard</h5>
+                        <p class="card-text">$80</p>
+
+                        <button class="btn btn-primary add-to-cart"
+                            data-name="Mechanical Keyboard" data-price="80">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+          
+            <div class="col-md-4 col-sm-6 mb-4" id="products">
+                <div class="card">
+                    <img src="data:image/jpeg;base64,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"
+                        class="card-img-top w-100" alt="Gaming Mouse">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Gaming Mouse</h5>
+                        <p class="card-text">$50</p>
+
+                        <button class="btn btn-primary add-to-cart"
+                            data-name="Gaming Mouse" data-price="50">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=300&fit=crop"
+                        class="card-img-top w-100" alt="Bluetooth Speaker">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Bluetooth Speaker</h5>
+                        <p class="card-text">$70</p>
+
+                        <button class="btn btn-primary add-to-cart"
+                            data-name="Bluetooth Speaker" data-price="70">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card">
+                    <img src="https://rivacase.com/images/virtuemart/product/2006WT.4260709014852.ver08.jpg"
+                        class="card-img-top w-100" alt="Power Bank">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Power Bank</h5>
+                        <p class="card-text">$35</p>
+
+                        <button class="btn btn-primary add-to-cart"
+                            data-name="Power Bank" data-price="35">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card">
+                    <img src="data:image/jpeg;base64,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"
+                    
+                        class="card-img-top w-100" alt="Wireless Earbuds">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Wireless Earbuds</h5>
+                        <p class="card-text">$90</p>
+
+                        <button class="btn btn-primary add-to-cart"
+                            data-name="Wireless Earbuds" data-price="90">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300&h=300&fit=crop"
+                        class="card-img-top w-100" alt="Digital Camera">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Digital Camera</h5>
+                        <p class="card-text">$750</p>
+
+                        <button class="btn btn-primary add-to-cart"
+                            data-name="Digital Camera" data-price="750">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+   
+    <div class="modal fade" id="cartModal" tabindex="-1"
+        aria-labelledby="cartModalLabel" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel">
+                        Your Shopping Cart
+                    </h5>
+
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="cartItems">
+                        <p class="text-muted">Your cart is empty.</p>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Total:</span>
+                        <span id="cartTotal">$0</span>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                        Continue Shopping
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+<footer class="bg-black text-white border-top border-3 border-warning pt-5 pb-3">
+    <div class="container">
+        <div class="row g-4 pb-4">
+
+            <div class="col-md-4">
+                <h3 class="fw-bold mb-3">
+                    Online<span class="text-warning">Store.</span>
+                </h3>
+
+                <p class="text-secondary pe-md-4">
+                    Your one-stop shop for everyday tech essentials.
+                    Find quality products at great prices.
+                </p>
+
+                <span class="badge bg-warning text-dark rounded-0 py-2 px-3">
+                    Smart Shopping. Better Living.
+                </span>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <h5 class="text-warning fw-bold mb-3">Quick Links</h5>
+
+                <ul class="list-unstyled">
+                    <li class="mb-3 mr-2">
+                        <a href="#head" class="footer-link text-decoration-none">Home</a>
+                    </li>
+                    <li class="mb-3">
+                        <a href="#product" class="footer-link text-decoration-none" >Products</a>
+                    </li>
+                    <li class="mb-3">
+                        <a href="#" class="footer-link text-decoration-none"
+                           data-bs-toggle="modal"
+                           data-bs-target="#cartModal">
+                            Shopping Cart
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h5 class=" col-6 col-md-3 text-warning fw-bold mb-3">Contact Us</h5>
+
+                <p class="text-secondary">
+                    Email:
+                    <a href="mailto:YOUR_EMAIL@example.com"
+                       class="footer-link text-decoration-none ">
+                        hsultan0552@gmail.com
+                    </a>
+                </p>
+
+                <p class="text-secondary">
+                    Need help with your order? We're here to help.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="border-top border-secondary pt-3 mt-3
+                    d-flex flex-column flex-md-row
+                    justify-content-between align-items-md-center gap-3">
+
+            <p class="text-secondary small mb-0">
+                &copy; <span id="currentYear"></span>
+                <span class="text-warning fw-bold">Online Store.</span>
+                All rights reserved.
+            </p>
+
+            <a href="#home" class="text-warning text-decoration-none small">
+                Back to top ↑
+            </a>
+
+        </div>
+    </div>
+</footer>
+ 
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+     
+    <script>
+        const cart = [];
+
+        const cartModal = new bootstrap.Modal(
+            document.getElementById("cartModal")
+        );
+
+        const cartItems = document.getElementById("cartItems");
+        const cartTotal = document.getElementById("cartTotal");
+
+        document.querySelectorAll(".add-to-cart").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const name = this.dataset.name;
+                const price = Number(this.dataset.price);
+
+                const existingItem = cart.find(
+                    item => item.name === name
+                );
+
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({
+                        name: name,
+                        price: price,
+                        quantity: 1
+                    });
+                }
+
+                renderCart();
+                cartModal.show();
+
+            });
+
+        });
+
+        function renderCart() {
+
+            if (cart.length === 0) {
+                cartItems.innerHTML =
+                    '<p class="text-muted">Your cart is empty.</p>';
+
+                cartTotal.textContent = "$0";
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <strong>${item.name}</strong>
+                        <br>
+                        <small class="text-muted">
+                            $${item.price} × ${item.quantity}
+                        </small>
+                    </div>
+
+                    <strong>$${item.price * item.quantity}</strong>
+                </div>
+            `).join("");
+
+            const total = cart.reduce(
+                (sum, item) => sum + item.price * item.quantity,
+                0
+            );
+
+            cartTotal.textContent = "$" + total;
+        }
+        document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+    </script>
+
+</body>
+</html>
